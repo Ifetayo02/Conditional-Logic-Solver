@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conditional Statements Assignment Solutions</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style>
+        /* Custom styles */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7f7f7;
+        }
+
+        .card {
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+            transition: transform 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+        }
+
+        .result-box {
+            min-height: 2.5rem;
+        }
+
+        .btn-primary {
+            /* Tailwind classes expanded here for clarity, but applied via @apply */
+            background-color: #4f46e5;
+            /* indigo-600 */
+            color: white;
+            font-weight: 600;
+            /* font-semibold */
+            padding-top: 0.5rem;
+            padding-bottom: 0.5rem;
+            padding-left: 1rem;
+            padding-right: 1rem;
+            border-radius: 0.5rem;
+            /* rounded-lg */
+            transition: all 150ms ease-in-out;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-primary:hover {
+            background-color: #4338ca;
+            /* indigo-700 */
+        }
+
+        input,
+        select {
+            @apply border border-gray-300 p-2 rounded-lg w-full focus:ring-indigo-500 focus:border-indigo-500;
+        }
+    </style>
+</head>
+
+<body class="min-h-screen p-4 md:p-8">
+
+    <div class="max-w-6xl mx-auto">
+        <h1 class="text-4xl font-extrabold text-center text-indigo-800 mb-8">Conditional Statements & Logic Assignment
+        </h1>
+        <p class="text-center text-gray-600 mb-12">Interactive solutions structure for 12 problems.</p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div class="card bg-white p-6 rounded-xl border border-indigo-100">
+                <h2 class="text-xl font-bold mb-3 text-indigo-600">1. Address to Lowercase (Aroje)</h2>
+                <p class="text-sm text-gray-500 mb-4">Ensure all addresses are uniform lowercase.</p>
+                <label for="addressInput" class="block text-sm font-medium text-gray-700">Address Label:</label>
+                <input type="text" id="addressInput" class="mt-1 mb-4" placeholder="Enter address here">
+                <button id="btn1" class="btn-primary w-full" onclick="small()">Convert</button>
+                <div class="mt-4 p-2 bg-indigo-50 rounded-lg text-sm font-mono text-indigo-800 result-box" id="result1">
+                    Your Answer will be displayed here.....</div>
+            </div>
+            <div class="card bg-white p-6 rounded-xl border border-indigo-100">
+                <h2 class="text-xl font-bold mb-3 text-indigo-600">2. Normalize Essay Spaces (Ado-Ekiti)</h2>
+                <p class="text-sm text-gray-500 mb-4">Remove multiple spaces between words.</p>
+                <label for="essayInput" class="block text-sm font-medium text-gray-700">Essay Text:</label>
+                <input type="text" id="essayInput" class="mt-1 mb-4"
+                    placeholder="Enter text with extra spaces">
+                <button id="btn2" class="btn-primary w-full" onclick="clean()">Clean Up</button>
+                <div class="mt-4 p-2 bg-indigo-50 rounded-lg text-sm font-mono text-indigo-800 result-box" id="result2">
+                    Your Answer will be displayed here.....</div>
+            </div>
+
+            <div class="card bg-white p-6 rounded-xl border border-indigo-100">
+                <h2 class="text-xl font-bold mb-3 text-indigo-600">3. Even Items Discount (Taki)</h2>
+                <p class="text-sm text-gray-500 mb-4">Check if item count is even for a discount.</p>
+                <label for="itemsInput" class="block text-sm font-medium text-gray-700">Number of Items:</label>
+                <input type="number" id="itemsInput" class="mt-1 mb-4" placeholder="Enter number of items">
+                <button id="btn3" class="btn-primary w-full" onclick="discounted()">Check Discount</button>
+                <div class="mt-4 p-2 bg-indigo-50 rounded-lg text-sm font-mono text-indigo-800 result-box" id="result3">
+                    Your Answer
+                    will be displayed here.....</div>
+            </div>
+            <div class="card bg-white p-6 rounded-xl border border-indigo-100">
+                <h2 class="text-xl font-bold mb-3 text-indigo-600">4. Temperature Categorization (LAUTECH)</h2>
+                <p class="text-sm text-gray-500 mb-4">Categorize temperature as Cold, Warm, or Hot.</p>
+                <label for="tempInput" class="block text-sm font-medium text-gray-700">Temperature (°C):</label>
+                <input type="number" id="tempInput" class="mt-1 mb-4" placeholder="Enter temperature">
+                <button id="btn4" class="btn-primary w-full" onclick="calcTemperature()">Categorize</button>
+                <div class="mt-4 p-2 bg-indigo-50 rounded-lg text-sm font-mono text-indigo-800 result-box" id="result4">
+                    Your Answer
+                    will be displayed here.....</div>
+            </div>
+            <div class="card bg-white p-6 rounded-xl border border-indigo-100">
+                <h2 class="text-xl font-bold mb-3 text-indigo-600">5. Calculate BMI & Category (SQI Clinic)</h2>
+                <p class="text-sm text-gray-500 mb-4">Calculates BMI and returns its health category.</p>
+                <div class="flex space-x-2 mb-4 flex-col">
+                    <div class="w-1/2">
+                        <label for="weightInput" class="block text-sm font-medium text-gray-700">Weight (kg):</label>
+                        <input type="number" id="weightInput" step="0.1" placeholder="Weight (kg)">
+                    </div>
+                    <div class="w-1/2">
+                        <label for="heightInput" class="block text-sm font-medium text-gray-700">Height (m):</label>
+                        <input type="number" id="heightInput" step="0.01" placeholder="Height (m)">
+                    </div>
+                </div>
+                <button id="btn5" class="btn-primary w-full" onclick="checkBMI()">Calculate BMI</button>
+                <div class="mt-4 p-2 bg-indigo-50 rounded-lg text-sm font-mono text-indigo-800 result-box" id="result5">
+                    Your Answer will be displayed here.....</div>
+            </div>
+            <div class="card bg-white p-6 rounded-xl border border-indigo-100">
+                <h2 class="text-xl font-bold mb-3 text-indigo-600">6. Validate Username (Abuja Gaming)</h2>
+                <p class="text-sm text-gray-500 mb-4">Allows only letters, numbers, and underscores.</p>
+                <label for="usernameInput" class="block text-sm font-medium text-gray-700">Username:</label>
+                <input type="text" id="usernameInput" class="mt-1 mb-4" placeholder="Enter username">
+                <button id="btn6" class="btn-primary w-full" onclick="isValid()">Validate</button>
+                <div class="mt-4 p-2 bg-indigo-50 rounded-lg text-sm font-mono text-indigo-800 result-box" id="result6">
+                    Your Answer will be displayed here.....</div>
+            </div>
+            <div class="card bg-white p-6 rounded-xl border border-indigo-100">
+                <h2 class="text-xl font-bold mb-3 text-indigo-600">7. Luggage Weight Check (Kano Airline)</h2>
+                <p class="text-sm text-gray-500 mb-4">Checks if luggage is Underweight, Allowed, or Overweight.</p>
+                <label for="luggageInput" class="block text-sm font-medium text-gray-700">Luggage Weight (kg):</label>
+                <input type="number" id="luggageInput" class="mt-1 mb-4" placeholder="Enter weight in kg">
+                <button id="btn7" class="btn-primary w-full" onclick="calcWeight()">Check Weight</button>
+                <div class="mt-4 p-2 bg-indigo-50 rounded-lg text-sm font-mono text-indigo-800 result-box" id="result7">
+                    Your Answer will be displayed here.....</div>
+            </div>
+            <div class="card bg-white p-6 rounded-xl border border-indigo-100">
+                <h2 class="text-xl font-bold mb-3 text-indigo-600">8. OAU Email Domain Check (OAU)</h2>
+                <p class="text-sm text-gray-500 mb-4">Validates if the email ends with the required domain.</p>
+                <label for="emailInput" class="block text-sm font-medium text-gray-700">Email Address:</label>
+                <input type="text" id="emailInput" class="mt-1 mb-4"
+                    placeholder="Enter email">
+                <button id="btn8" class="btn-primary w-full" onclick="checkEmail()">Validate Email</button>
+                <div class="mt-4 p-2 bg-indigo-50 rounded-lg text-sm font-mono text-indigo-800 result-box" id="result8">
+                    Your Answer will be displayed here.....</div>
+            </div>
+            <div class="card bg-white p-6 rounded-xl border border-indigo-100">
+                <h2 class="text-xl font-bold mb-3 text-indigo-600">9. Student Grading System (Enugu)</h2>
+                <p class="text-sm text-gray-500 mb-4">Returns a letter grade based on the input score (0-100).</p>
+                <label for="scoreInput" class="block text-sm font-medium text-gray-700">Student Score (0-100):</label>
+                <input type="number" id="scoreInput" min="0" max="100" class="mt-1 mb-4" placeholder="Enter score">
+                <button id="btn9" class="btn-primary w-full" onclick="gradeScore()">Get Grade</button>
+                <div class="mt-4 p-2 bg-indigo-50 rounded-lg text-sm font-mono text-indigo-800 result-box" id="result9">
+                    Your Answer will be displayed here.....</div>
+            </div>
+            <div class="card bg-white p-6 rounded-xl border border-indigo-100">
+                <h2 class="text-xl font-bold mb-3 text-indigo-600">10. Purchase Discount Calculator (PH)</h2>
+                <p class="text-sm text-gray-500 mb-4">Calculates final price after a purchase discount.</p>
+                <label for="purchaseAmountInput" class="block text-sm font-medium text-gray-700">Purchase Amount
+                    (₦):</label>
+                <input type="number" id="purchaseAmountInput" step="0.01" class="mt-1 mb-4" placeholder="Enter amount">
+                <button id="btn10" class="btn-primary w-full" onclick="CalcDiscount()">Calculate Price</button>
+                <div class="mt-4 p-2 bg-indigo-50 rounded-lg text-sm text-indigo-800 font-mono result-box"
+                    id="result10"> Your Answer will be displayed here.....</div>
+            </div>
+            <div class="card bg-white p-6 rounded-xl border border-indigo-100">
+                <h2 class="text-xl font-bold mb-3 text-indigo-600">11. JAMB Eligibility Check (Katangua Uni)</h2>
+                <p class="text-sm text-gray-500 mb-4">Checks eligibility for a course based on JAMB score.</p>
+                <label for="jambScoreInput" class="block text-sm font-medium text-gray-700">JAMB Score:</label>
+                <input type="number" id="jambScoreInput" min="0" max="400" class="mt-1 mb-2"
+                    placeholder="Enter score">
+                <label for="courseSelect" class="block text-sm font-medium text-gray-700">Course Choice:</label>
+                <select id="courseSelect" class="mt-1 mb-4">
+                    <option value="Medicine">Medicine</option>
+                    <option value="Engineering" selected>Engineering</option>
+                    <option value="Sciences">Sciences</option>
+                    <option value="Arts">Arts</option>
+                </select>
+                <button id="btn11" class="btn-primary w-full" onclick="checkCourseEligibility()">Check Eligibility</button>
+                <div class="mt-4 p-2 bg-indigo-50 rounded-lg text-sm text-indigo-800 result-box font-mono"
+                    id="result11"> Your Answer will be displayed here.....</div>
+            </div>
+            <div class="card bg-white p-6 rounded-xl border border-indigo-100">
+                <h2 class="text-xl font-bold mb-3 text-indigo-600">12. Voter Eligibility (INEC)</h2>
+                <p class="text-sm text-gray-500 mb-4">Checks voting eligibility (18+ in 2025).</p>
+                <label for="birthYearInput" class="block text-sm font-medium text-gray-700">Birth Year:</label>
+                <input type="number" id="birthYearInput" min="1900" max="2025" class="mt-1 mb-4"
+                    placeholder="Enter birth year">
+                <button id="btn12" class="btn-primary w-full" onclick="calcVotingAge()">Check Status</button>
+                <div class="mt-4 p-2 bg-indigo-50 rounded-lg text-sm text-indigo-800 result-box font-mono"
+                    id="result12"> Your Answer will be displayed here.....</div>
+            </div>
+        </div>
+    </div>
+    <script>
+        const small = () => {
+            console.log(addressInput.value);
+            let Answer = (addressInput.value).toLowerCase();
+            console.log(Answer);
+            result1.textContent = Answer;
+            if (addressInput.value === '') {
+                alert('Please input an address')
+            }
+        }
+        const discounted = () => {
+            let converted = Number(itemsInput.value);
+            console.log(converted);
+
+
+            if (converted === '') {
+                alert('Please input the number of items')
+            } else if (converted % 2 === 0) {
+                result3.textContent = 'You are eligible for a discount';
+            } else {
+                result3.textContent = 'You are not eligible for a discount';
+            }
+        }
+        const calcTemperature = () => {
+            console.log(tempInput.value);
+            if (tempInput.value === '') {
+                alert('Please input your temperature value')
+            } else if (tempInput.value < 19) {
+                result4.textContent = 'Cold';
+            } else if (tempInput.value >= 20 && tempInput.value <= 28) {
+                result4.textContent = 'Warm';
+            } else {
+                result4.textContent = 'Hot';
+            }
+        }
+        const calcWeight = () => {
+            if (luggageInput.value === '') {
+                alert('Please input your luggage weight');
+            } else if (luggageInput.value < 20) {
+                result7.textContent = 'Underweight';
+            } else if (luggageInput.value >= 20 && luggageInput.value <= 30) {
+                result7.textContent = 'Allowed';
+            } else if (luggageInput.value > 30) {
+                result7.textContent = 'Overweight';
+            }
+        }
+        const gradeScore = () => {
+            if (scoreInput.value === '') {
+                alert("Please input the student's score");
+            } else if (scoreInput.value <= 39) {
+                result9.textContent = 'Grade F (Fail)';
+            } else if (scoreInput.value > 39 && scoreInput.value <= 49) {
+                result9.textContent = 'Grade D (Pass)';
+            } else if (scoreInput.value > 49 && scoreInput.value <= 59) {
+                result9.textContent = 'Grade C (Good)';
+            } else if (scoreInput.value > 59 && scoreInput.value <= 69) {
+                result9.textContent = 'Grade B (Very Good)';
+            } else if (scoreInput.value > 69) {
+                result9.textContent = 'Grade A(Excellent)';
+            }
+
+        }
+        const CalcDiscount = () => {
+            if (purchaseAmountInput.value === '') {
+                alert("Please input your purchase amount");
+            } else if (purchaseAmountInput.value < 5000) {
+                result10.textContent = 'You are not eligible for a discount yet. Purchase more to get a discount';
+            } else if (purchaseAmountInput.value >= 5000 && purchaseAmountInput.value <= 10000) {
+                let finalPrice = purchaseAmountInput.value * 0.05;
+                let newPrice= purchaseAmountInput.value-finalPrice;
+                result10.textContent = `With a 5% discount,you only need to pay ${newPrice}`;
+            } else if (purchaseAmountInput.value > 10000 && purchaseAmountInput.value <= 20000) {
+                let finalPrice = purchaseAmountInput.value * 0.1;
+                  let newPrice= purchaseAmountInput.value-finalPrice;
+                result10.textContent = `With a 10% discount,you only need to pay ${newPrice}`;
+            } else if (purchaseAmountInput.value > 20000) {
+                let finalPrice = purchaseAmountInput.value * 0.15;
+                  let newPrice= purchaseAmountInput.value-finalPrice;
+                result10.textContent = `With a 15% discount,you only need to pay ${newPrice}`;
+            }
+
+        }
+
+        const calcVotingAge = () => {
+            const birthYear = birthYearInput.value;
+            const age = 2025 - birthYear;
+            const votingAge = 18;
+            if (birthYear === '') {
+                alert("Please input your birth year");
+            } else if (age < votingAge) {
+                let remYear = votingAge - age;
+                result12.textContent = `You are ${age} years old.You are not eligible for the 2025 Election. You have ${remYear} years until you can vote`;
+            } else if (age >= votingAge) {
+                result12.textContent = `You are ${age} years old.You are eligible for the 2025 election`;
+            }
+        }
+
+        const checkBMI = () => {
+            console.log(heightInput.value, weightInput.value);
+            const answer = Number(weightInput.value) / (Number(heightInput.value) ** 2);
+            const formula= answer.toFixed(3);
+            console.log(formula);
+            if (heightInput.value == '' || weightInput.value == '') {
+                alert('Fill in the empty space(S)')
+            } else if (formula < 18.5) {
+                result5.textContent = `Your Body Mass Index is ${formula}. You are underweight, you need to eat more`;
+            } else if (formula >= 18.5 && formula <= 24.9) {
+                result5.textContent = `Your Body Mass Index is ${formula}. You are healthy, keep it up`;
+            } else if (formula >= 25 && formula <= 29.9) {
+                result5.textContent = `Your Body Mass Index is ${formula}. You are overweight, keep it down`;
+            } else if (formula >= 30) {
+                result5.textContent = `Your Body Mass Index is ${formula}. You are obese, visit an hospital ASAP`;
+            }
+        }
+        const checkCourseEligibility= ()=>{
+            const marks=jambScoreInput.value;
+            const course=courseSelect.value
+            console.log(marks,course);
+            
+               if (jambScoreInput.value == '') alert('Please input your jamb score')
+            else if(course=='Medicine') cutoff=280;
+            else if(course=='Engineering') cutoff=250;
+            else if(course=='Sciences') cutoff=220;
+            else if(course=='Arts') cutoff=200;
+            
+
+            if (marks>=cutoff){
+                result11.textContent= `Your score is ${marks}.You are eligible for ${course.toUpperCase()}.`;
+            }else{
+                 result11.textContent= `Your score is ${marks}.You are not eligible for ${course.toUpperCase()}.Minimum required:${cutoff}.`;
+            }
+
+        }
+        const clean=()=>{
+              if (essayInput.value == '') alert('Please input your essay')
+              else{
+            let essay=essayInput.value;
+            let cleaned=essay.replace(/\s+/g,' ').trim();
+            result2.textContent=cleaned;
+            }
+
+        }
+        const isValid=()=>{
+            const pattern=/^[A-Za-z0-9_]+$/;
+             if (usernameInput.value == '') alert('Please input your username')
+             else if(pattern.test(usernameInput.value))result6.textContent='Valid Username'; 
+            else result6.textContent='Invalid Username.Use only letters,numbers,and underscores.';
+
+        }
+        const checkEmail=()=>{
+            const email=emailInput.value;
+             if (emailInput.value == '') alert('Please input your email')
+             else if(email.endsWith('@oauife.edu.ng')) result8.textContent='Valid Email'
+            else result8.textContent='Invalid Email.Only input emails allocated by the school and ends with @oauife.edu.ng';
+        }
+    </script>
+</body>
+
+</html>
